@@ -1,26 +1,94 @@
 @import "tailwindcss";
 
+/* ─── CodeLens design tokens ─────────────────────────────────────────────── */
+/* Light, warm off-white surfaces with ink-toned text. OKLCH palette imported
+   verbatim from the styles/ design exploration. The candidate's IDE workspace
+   stays dark — that's a deliberate split, not an oversight. */
+@import url("https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif&display=swap");
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Ink scale (text) */
+  --ink: oklch(0.16 0.01 250);
+  --ink-2: oklch(0.22 0.01 250);
+  --ink-3: oklch(0.32 0.01 250);
+  --muted: oklch(0.55 0.008 250);
+  --muted-2: oklch(0.7 0.005 250);
+
+  /* Surfaces */
+  --bg: oklch(0.985 0.003 90);
+  --bg-2: oklch(0.965 0.004 90);
+  --paper: oklch(1 0 0);
+
+  /* Lines */
+  --line: oklch(0.92 0.005 250);
+  --line-2: oklch(0.86 0.008 250);
+
+  /* Accents */
+  --green: oklch(0.66 0.14 145);
+  --green-soft: oklch(0.94 0.05 145);
+  --blue: oklch(0.55 0.13 250);
+  --blue-soft: oklch(0.95 0.03 250);
+  --amber: oklch(0.78 0.13 75);
+  --amber-soft: oklch(0.95 0.04 75);
+  --red: oklch(0.6 0.18 25);
+  --red-soft: oklch(0.95 0.03 25);
+
+  /* Legacy aliases used by the Next defaults — keep until pages migrate. */
+  --background: var(--bg);
+  --foreground: var(--ink);
+
+  --font-sans: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
+  --font-serif: "Instrument Serif", "Iowan Old Style", Georgia, serif;
 }
 
 @theme inline {
+  /* Make the CodeLens palette available as Tailwind utilities. */
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-paper: var(--paper);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-muted: var(--muted);
+  --color-muted-2: var(--muted-2);
+  --color-line: var(--line);
+  --color-line-2: var(--line-2);
+  --color-brand: var(--green);
+  --color-brand-soft: var(--green-soft);
+  --color-info: var(--blue);
+  --color-info-soft: var(--blue-soft);
+  --color-warn: var(--amber);
+  --color-warn-soft: var(--amber-soft);
+  --color-danger: var(--red);
+  --color-danger-soft: var(--red-soft);
+
+  /* Legacy mappings for any existing `bg-background` / `text-foreground`. */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-sans);
+  --font-mono: var(--font-mono);
+  --font-serif: var(--font-serif);
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  font-feature-settings: "ss01", "cv11";
+}
+
+/* Italic Instrument Serif accents — used for emphasis phrases in headlines.
+   Match the styles/ prototype's `.serif` class so we can port copy verbatim. */
+.serif {
+  font-family: var(--font-serif);
+  font-style: italic;
+}
+
+/* Mono utility kept for parity with the prototype. */
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: "zero", "ss03";
 }
